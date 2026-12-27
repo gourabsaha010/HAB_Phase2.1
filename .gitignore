@@ -1,0 +1,7 @@
+# The full input data are available on request; only the sample is shared
+inputs/*.csv
+!inputs/Sample_Data_50rows.csv
+
+# Jupyter and Python
+.ipynb_checkpoints/
+__pycache__/

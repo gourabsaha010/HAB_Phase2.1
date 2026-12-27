@@ -1,0 +1,63 @@
+# ML_2026 environment for HAB Phase 2 notebooks and dashboard
+#   Fresh install:   conda env create -f ML_environment.yaml
+#   Update existing: conda env update -n ML_2026 -f ML_environment.yaml
+# Versions are not pinned. To reproduce saved models exactly, use a lock file
+# exported from a working environment (conda env export -n ML_2026 > ML_2026_lock.yml).
+name: ML_2026
+channels:
+  - conda-forge
+  - cadwr-dms
+
+dependencies:
+  - python=3.11            # TensorFlow wheels lag the newest Python
+  - pip
+
+  # Jupyter
+  - jupyter
+  - notebook
+  - ipykernel
+  - papermill              # batch notebook execution
+
+  # Core scientific stack
+  - numpy
+  - pandas
+  - scipy
+  - statsmodels
+  - matplotlib
+  - seaborn
+  - plotly
+  - pyarrow
+
+  # File handling
+  - openpyxl
+  - pyhecdss               # cadwr-dms channel
+
+  # Machine learning
+  - scikit-learn
+  - joblib
+  - tqdm
+  - h5py
+  - xgboost
+  - lightgbm
+  - catboost
+  - shap
+  - umap-learn
+  - imbalanced-learn
+  - mlflow
+
+  # Light geospatial (station maps)
+  - pyproj
+  - pyshp
+
+  # Dashboard (HoloViz stack)
+  - panel
+  - holoviews
+  - hvplot
+  - geoviews
+  - bokeh
+  - jupyter_bokeh
+
+  # pip-only packages
+  - pip:
+      - tensorflow
+      - scikeras
